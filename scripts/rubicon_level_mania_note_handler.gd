@@ -160,3 +160,12 @@ func _property_get_revert(property : StringName) -> Variant:
 		return load("res://addons/rubicon_mania/resources/default_settings.tres")
 	
 	return super(property)
+
+var pre_save_state: LaneState = LaneState.LANE_STATE_NEUTRAL
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_EDITOR_PRE_SAVE:
+			pre_save_state = lane_state
+			lane_state = LaneState.LANE_STATE_NEUTRAL
+		NOTIFICATION_EDITOR_POST_SAVE:
+			lane_state = pre_save_state
