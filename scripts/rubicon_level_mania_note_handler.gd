@@ -18,6 +18,7 @@ signal misplayed(lane_id: int)
 
 func _init() -> void:
 	settings = load("res://addons/rubicon_mania/resources/default_settings.tres")
+	lane_state = LaneState.LANE_STATE_NEUTRAL
 
 func hit_note(index : int, time_when_hit : float, hit_type : RubiconLevelNoteHitResult.Hit) -> void:
 	super(index, time_when_hit, hit_type)
